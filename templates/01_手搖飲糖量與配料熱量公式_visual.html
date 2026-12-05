@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>#01 手搖飲的「甜度 × 配料」熱量拆解公式 — 視覺圖卡</title>
+
+  <!-- KaTeX CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <style>
+    :root {
+      --paper-cream: #FAF8F3;
+      --paper-card: #FFFFFF;
+      --coffee-dark: #3B312B;
+      --coffee-mid: #6B584E;
+      --coffee-line: #5C4B43;
+      --shadow-warm: #E4DAC8;
+
+      --matcha: #6E9F65;
+      --matcha-bg: #EFF6ED;
+      --matcha-deep: #46723F;
+
+      --tamago: #F2C14E;
+      --tamago-bg: #FEF7E0;
+      --tamago-deep: #9A6D08;
+
+      --tomato: #D9534F;
+      --tomato-bg: #FDF0EE;
+      --tomato-deep: #A93430;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: 1240px 1754px;
+      margin: 0;
+    }
+
+    body {
+      background-color: #EAE2D3;
+      color: var(--coffee-dark);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 若在一般瀏覽器檢視時置中並留邊；若截圖 1240x1754 可設 ?export=1 消除外邊距 */
+    body.preview-mode {
+      padding: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* A4 直式螢幕高畫質畫布：精準 1240 x 1754 px */
+    .card-canvas {
+      width: 1240px;
+      height: 1754px;
+      background-color: var(--paper-cream);
+      background-image: radial-gradient(#DFD5C5 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      padding: 44px 52px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      border: 4px solid var(--coffee-line);
+    }
+
+    body.export-mode {
+      padding: 0;
+      background-color: var(--paper-cream);
+    }
+
+    body.export-mode .card-canvas {
+      border: none;
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ================= 頁首區 ================= */
+    .hero-header {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 24px;
+      align-items: center;
+      background-color: var(--paper-card);
+      border: 3.5px solid var(--coffee-line);
+      border-radius: 22px;
+      padding: 24px 28px;
+      box-shadow: 6px 6px 0 var(--shadow-warm);
+    }
+
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--matcha);
+      color: #FFFFFF;
+      border: 2.5px solid var(--coffee-line);
+      border-radius: 999px;
+      padding: 5px 18px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      line-height: 1.25;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .thesis-box {
+      background-color: var(--tamago-bg);
+      border: 2.5px solid var(--coffee-line);
+      border-left: 8px solid var(--tamago);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 20px;
+      color: var(--coffee-dark);
+      font-weight: 500;
+    }
+
+    .thesis-box strong {
+      color: var(--tomato-deep);
+      font-weight: 800;
+    }
+
+    .shiba-frame {
+      width: 220px;
+      height: 220px;
+      background-color: var(--paper-cream);
+      border: 3px solid var(--coffee-line);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .shiba-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ================= 共用區塊標題 ================= */
+    .section-card {
+      background-color: var(--paper-card);
+      border: 3.5px solid var(--coffee-line);
+      border-radius: 22px;
+      padding: 22px 26px;
+      box-shadow: 6px 6px 0 var(--shadow-warm);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-badge-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+    }
+
+    .section-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--coffee-line);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-tamago { background-color: var(--tamago); }
+    .dot-tomato { background-color: var(--tomato); }
+    .dot-matcha { background-color: var(--matcha); }
+
+    .section-note {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--coffee-mid);
+      background-color: var(--paper-cream);
+      border: 2px solid var(--coffee-line);
+      border-radius: 999px;
+      padding: 3px 14px;
+    }
+
+    /* ================= 一、核心總熱量公式 ================= */
+    .main-formula-box {
+      background-color: var(--tamago-bg);
+      border: 3px solid var(--coffee-line);
+      border-radius: 16px;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 26px;
+      margin-bottom: 14px;
+    }
+
+    .main-formula-box .katex-display {
+      margin: 0.1em 0;
+    }
+
+    .var-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .var-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      background-color: var(--paper-cream);
+      border: 2px solid #D8CEBE;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 18.5px;
+      color: var(--coffee-dark);
+    }
+
+    .var-tag {
+      display: inline-block;
+      min-width: 118px;
+      text-align: center;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      background-color: var(--tamago);
+      border: 2px solid var(--coffee-line);
+      border-radius: 8px;
+      padding: 2px 10px;
+      flex-shrink: 0;
+    }
+
+    .var-tag.tag-tomato {
+      background-color: var(--tomato-bg);
+      color: var(--tomato-deep);
+    }
+
+    .var-tag.tag-matcha {
+      background-color: var(--matcha-bg);
+      color: var(--matcha-deep);
+    }
+
+    /* ================= 二、實戰對比區 ================= */
+    .aux-rice-bar {
+      background-color: var(--paper-cream);
+      border: 2.5px dashed var(--coffee-line);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 18.5px;
+      color: var(--coffee-dark);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .compare-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 14px;
+    }
+
+    .compare-card {
+      border: 3.5px solid var(--coffee-line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .compare-card.high-cal {
+      background-color: var(--tomato-bg);
+    }
+
+    .compare-card.low-cal {
+      background-color: var(--matcha-bg);
+    }
+
+    .compare-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .traffic-pill {
+      display: inline-block;
+      padding: 3px 13px;
+      border-radius: 999px;
+      border: 2.5px solid var(--coffee-line);
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .pill-red { background-color: var(--tomato); }
+    .pill-green { background-color: var(--matcha); }
+
+    .drink-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+    }
+
+    .illus-box {
+      background-color: var(--paper-cream);
+      border: 2.5px solid var(--coffee-line);
+      border-radius: 14px;
+      height: 205px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .illus-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .calc-box {
+      background-color: var(--paper-card);
+      border: 2.5px solid var(--coffee-line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .calc-box .katex-display {
+      margin: 0.1em 0;
+    }
+
+    .result-highlight {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 800;
+      padding-top: 2px;
+    }
+
+    .result-highlight.red-text { color: var(--tomato-deep); }
+    .result-highlight.green-text { color: var(--matcha-deep); }
+
+    .diff-banner {
+      background-color: var(--tamago-bg);
+      border: 3px solid var(--coffee-line);
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--coffee-dark);
+    }
+
+    /* ================= 三、外食點單 3 步驟口訣 ================= */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .tip-item {
+      background-color: var(--paper-cream);
+      border: 3px solid var(--coffee-line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tip-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--coffee-line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      flex-shrink: 0;
+    }
+
+    .num-1 { background-color: var(--tamago); }
+    .num-2 { background-color: #F4C4B8; }
+    .num-3 { background-color: #B9DCAC; }
+
+    .tip-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+    }
+
+    .tip-desc {
+      font-size: 17.5px;
+      color: var(--coffee-mid);
+      line-height: 1.5;
+    }
+
+    /* ================= 頁尾 ================= */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 6px 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--coffee-mid);
+    }
+
+    .footer-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--coffee-line);
+    }
+  </style>
+</head>
+<body class="preview-mode">
+  <main class="card-canvas" id="card-canvas">
+    <div class="main-stack">
+      <!-- 頁首與小柴犬廚師 -->
+      <header class="hero-header">
+        <div>
+          <div class="series-pill">#01 外食營養與熱量計算</div>
+          <h1 class="hero-title">手搖飲的「甜度 × 配料」熱量拆解公式</h1>
+          <div class="thesis-box">
+            <strong>一句話核心：</strong>手搖飲熱量不只是看「幾分糖」，真正讓熱量翻倍的是<strong>基底奶精 ＋ 甜度蔗糖 ＋ 蜜漬配料</strong>的三層疊加。
+          </div>
+        </div>
+        <div class="shiba-frame">
+          <img src="../assets/01_shiba_chef_pointing.svg" alt="Q版赤柴犬小廚師插畫" />
+        </div>
+      </header>
+
+      <!-- 一、核心總熱量公式 -->
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-badge-title">
+            <span class="section-dot dot-tamago"></span>
+            一、核心總熱量公式
+          </h2>
+          <span class="section-note">大杯 700 mL 基準</span>
+        </div>
+
+        <div class="main-formula-box">
+          $$E_{\text{total}} = E_{\text{base}} + \left(S_{\text{full}} \times s \times 4\right) + \sum E_{\text{topping}}$$
+        </div>
+
+        <div class="var-pills">
+          <div class="var-row">
+            <span class="var-tag">基底 $E_{\text{base}}$</span>
+            <span>純茶 $\approx 0\text{ kcal}$（極低、可忽略）／鮮奶 $100\text{–}130\text{ kcal}$／奶精 $250\text{–}320\text{ kcal}$</span>
+          </div>
+          <div class="var-row">
+            <span class="var-tag tag-tomato">蔗糖熱量</span>
+            <span>大杯全糖基準 $S_{\text{full}} \approx 50\text{ g}$ 糖（$\approx 200\text{ kcal}$），依甜度乘上係數 $s \in [0, 1]$（全糖 $1.0$、半糖 $0.5$、微糖 $0.3$、無糖 $0$），每克糖 $= 4\text{ kcal}$</span>
+          </div>
+          <div class="var-row">
+            <span class="var-tag tag-matcha">配料 $\sum E_{\text{topping}}$</span>
+            <span>低卡咀嚼系（寒天／愛玉）$30\text{–}50\text{ kcal}$ vs. 高卡系（珍珠／奶蓋）$150\text{–}250\text{ kcal}$</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、實戰對比 -->
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-badge-title">
+            <span class="section-dot dot-tomato"></span>
+            二、實戰對比：只換 3 個選擇，熱量差 4 倍！
+          </h2>
+        </div>
+
+        <div class="aux-rice-bar">
+          輔助換算：以一碗標準白飯 $= 280\text{ kcal}$ 計算，白飯碗數 $N_{\text{rice}} = \dfrac{E_{\text{total}}}{280}$
+        </div>
+
+        <div class="compare-columns">
+          <!-- 左：高熱量爆表組 -->
+          <div class="compare-card high-cal">
+            <div class="compare-card-top">
+              <span class="traffic-pill pill-red">紅燈爆表組</span>
+              <span class="drink-name">全糖奶精珍珠奶茶</span>
+            </div>
+            <div class="illus-box">
+              <img src="../assets/01_drink_boba_rice.svg" alt="珍珠奶茶與兩碗白飯插畫" />
+            </div>
+            <div class="calc-box">
+              $$E_{\text{total}} = 280 + (50 \times 1.0 \times 4) + 180 = 660\text{ kcal}$$
+              <div class="result-highlight red-text">
+                <span>$N_{\text{rice}} = \dfrac{660}{280} \approx 2.36\text{ 碗白飯}$</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右：減脂友善組 -->
+          <div class="compare-card low-cal">
+            <div class="compare-card-top">
+              <span class="traffic-pill pill-green">綠燈友善組</span>
+              <span class="drink-name">無糖鮮奶烏龍 ＋ 寒天</span>
+            </div>
+            <div class="illus-box">
+              <img src="../assets/01_drink_oolong_agar.svg" alt="無糖鮮奶烏龍與寒天插畫" />
+            </div>
+            <div class="calc-box">
+              $$E_{\text{total}} = 120 + (50 \times 0 \times 4) + 40 = 160\text{ kcal}$$
+              <div class="result-highlight green-text">
+                <span>$N_{\text{rice}} = \dfrac{160}{280} \approx 0.57\text{ 碗白飯}$</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diff-banner">
+          差額算式：$\Delta E = 660 - 160 = 500\text{ kcal}$（直接少喝進將近 <strong>1.8 碗白飯</strong>！）
+        </div>
+      </section>
+
+      <!-- 三、外食點單 3 步驟口訣 -->
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-badge-title">
+            <span class="section-dot dot-matcha"></span>
+            三、外食點單 3 步驟口訣
+          </h2>
+        </div>
+
+        <div class="tips-grid">
+          <div class="tip-item">
+            <div class="tip-head">
+              <span class="step-num num-1">1</span>
+              <span class="tip-title">換基底</span>
+            </div>
+            <p class="tip-desc">奶精改「純茶」或「鮮奶」，立刻省下 $150 \sim 280\text{ kcal}$。</p>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-head">
+              <span class="step-num num-2">2</span>
+              <span class="tip-title">降甜度</span>
+            </div>
+            <p class="tip-desc">有加料就點「無糖」或「一分糖」，配料本身的糖漿就已夠甜。</p>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-head">
+              <span class="step-num num-3">3</span>
+              <span class="tip-title">挑配料</span>
+            </div>
+            <p class="tip-desc">用「寒天／仙草／愛玉」取代「珍珠／奶蓋」，保有咀嚼感又少一半熱量。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 頁尾系列角標 -->
+    <footer class="card-footer">
+      <span>#01 外食營養與熱量計算｜大杯 700 mL 估算基準</span>
+      <div class="footer-dots">
+        <span class="mini-dot" style="background-color: var(--matcha);"></span>
+        <span class="mini-dot" style="background-color: var(--tamago);"></span>
+        <span class="mini-dot" style="background-color: var(--tomato);"></span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("export") === "1") {
+        document.body.classList.remove("preview-mode");
+        document.body.classList.add("export-mode");
+      }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false,
+          strict: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

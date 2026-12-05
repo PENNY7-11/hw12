@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>#POSTER-01 外食紅綠燈速查表</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-paper: #FAF8F3;
+      --bg-card: #FFFFFF;
+      --text-main: #3B312B;
+      --text-sub: #665850;
+      --border-brown: #5C4B43;
+      --green-main: #6B9E78;
+      --green-bg: #EBF3EC;
+      --yellow-main: #F2B84B;
+      --yellow-bg: #FDF5E2;
+      --red-main: #D95D4E;
+      --red-bg: #FCECE9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #E8E4DC;
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .canvas-a4 {
+      width: 1240px;
+      height: 1754px;
+      background-color: var(--bg-paper);
+      border: 4px solid var(--border-brown);
+      border-radius: 26px;
+      padding: 36px 42px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .card-panel {
+      background-color: var(--bg-card);
+      border: 3px solid var(--border-brown);
+      border-radius: 20px;
+      padding: 22px 26px;
+      box-shadow: 0 5px 0 rgba(92, 75, 67, 0.12);
+    }
+
+    .header-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--green-bg);
+      color: var(--text-main);
+      border: 2px solid var(--border-brown);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .core-quote {
+      background-color: var(--yellow-bg);
+      border-left: 5px solid var(--border-brown);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .art-slot {
+      width: 190px;
+      height: 160px;
+      background-color: var(--bg-paper);
+      border: 2.5px solid var(--border-brown);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      flex-shrink: 0;
+    }
+
+    .art-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .sec-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .sec-sub {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .formula-banner {
+      background-color: var(--bg-paper);
+      border: 2.5px solid var(--border-brown);
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .rule-card {
+      border: 2.5px solid var(--border-brown);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .rule-green { background-color: var(--green-bg); }
+    .rule-yellow { background-color: var(--yellow-bg); }
+    .rule-red { background-color: var(--red-bg); }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 8px;
+    }
+
+    table.matrix th, table.matrix td {
+      border: 2.5px solid var(--border-brown);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 16.5px;
+      line-height: 1.42;
+      vertical-align: top;
+    }
+
+    table.matrix th.scene-th { background-color: var(--bg-paper); width: 150px; }
+    table.matrix th.g-th { background-color: var(--green-main); color: #fff; }
+    table.matrix th.y-th { background-color: var(--yellow-main); color: var(--text-main); }
+    table.matrix th.r-th { background-color: var(--red-main); color: #fff; }
+
+    td.scene-td { background-color: var(--bg-paper); font-weight: 800; text-align: center; vertical-align: middle !important; }
+    td.g-td { background-color: var(--green-bg); }
+    td.y-td { background-color: var(--yellow-bg); }
+    td.r-td { background-color: var(--red-bg); }
+
+    .footer-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .mantra {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-a4">
+    <header class="card-panel header-panel">
+      <div>
+        <div class="badge">#POSTER-01 外食營養與熱量計算</div>
+        <h1 class="title">外食紅綠燈速查表</h1>
+        <div class="core-quote">
+          <strong>一句話核心：</strong>進店不猶豫！用「<strong>綠燈吃飽、黃燈控量、紅燈減半</strong>」三色決策原則，3 秒篩出高飽足、低負擔的外食組合。
+        </div>
+      </div>
+      <div class="art-slot">
+        <!-- 替換為你的無字食物插畫路徑，例如 ../assets/poster-01-food.svg -->
+        <img src="../assets/01_drink_oolong_agar.svg" alt="無字外食插畫" />
+      </div>
+    </header>
+
+    <section class="card-panel">
+      <div class="sec-title">
+        <span>一、紅綠燈選食比例公式</span>
+        <span class="sec-sub">烹調與醬料決定燈號</span>
+      </div>
+      <div class="formula-banner">
+        $$E_{\text{meal}} = E_{\text{ingredient}} + \Delta_{\text{cook+sauce}} \implies \text{優先鎖定 } \Delta_{\text{cook+sauce}} \le 50\text{ kcal}$$
+      </div>
+      <div class="rule-grid">
+        <div class="rule-card rule-green">
+          <strong>綠燈（佔 70% ～ 80%）</strong><br />
+          原型食物＋蒸／煮／烤／少醬滷，無額外裹粉吸油。
+        </div>
+        <div class="rule-card rule-yellow">
+          <strong>黃燈（佔 20% ～ 30%）</strong><br />
+          適量油煎或勾芡；靠「去皮、瀝湯、醬分開」控量。
+        </div>
+        <div class="rule-card rule-red">
+          <strong>紅燈（偶爾淺嚐減半）</strong><br />
+          油炸、重糖、奶精組合，常額外多出 $150 \sim 300\text{ kcal}$。
+        </div>
+      </div>
+    </section>
+
+    <main class="card-panel">
+      <div class="sec-title">
+        <span>二、外食場景 × 紅綠燈速查矩陣</span>
+        <span class="sec-sub">每格精選 3 項代表範例</span>
+      </div>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th class="scene-th">外食場景</th>
+            <th class="g-th">綠燈：安心選</th>
+            <th class="y-th">黃燈：控份量</th>
+            <th class="r-th">紅燈：避雷區</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="scene-td">台式便當<br>自助餐</td>
+            <td class="g-td">・清蒸魚／去皮烤雞腿<br>・燙青菜（少滷汁）<br>・滷豆腐／蒸蛋</td>
+            <td class="y-td">・滷排骨／三杯雞<br>・麻婆豆腐／勾芡菜<br>・白飯（改半碗或糙米）</td>
+            <td class="r-td">・炸排骨／炸雞腿<br>・糖醋／酥炸類主菜<br>・淋滿肉燥拌飯</td>
+          </tr>
+          <tr>
+            <td class="scene-td">超商<br>早餐店</td>
+            <td class="g-td">・舒肥雞胸／茶葉蛋<br>・無糖豆漿／鮮奶<br>・地瓜／和風生菜沙拉</td>
+            <td class="y-td">・御飯糰／鮪魚三明治<br>・里肌蛋餅（少醬）<br>・無糖鮮奶拿鐵</td>
+            <td class="r-td">・鐵板麵／炸豬排吐司<br>・燒餅油條／蔥抓餅<br>・大冰奶（奶精＋糖）</td>
+          </tr>
+          <tr>
+            <td class="scene-td">麵食小吃<br>小火鍋</td>
+            <td class="g-td">・昆布清湯小火鍋<br>・陽春湯麵（少喝湯）<br>・燙青菜／嘴邊肉／海帶</td>
+            <td class="y-td">・水餃（限 6～8 顆）<br>・麻醬乾麵／滷味豆干<br>・沙茶沾醬減半</td>
+            <td class="r-td">・麻辣鍋底＋王子麵<br>・炸豆皮／百頁豆腐<br>・大腸麵線／勾芡羹湯</td>
+          </tr>
+          <tr>
+            <td class="scene-td">飲品點單<br>常見搭配</td>
+            <td class="g-td">・無糖純茶／黑咖啡<br>・無糖氣泡水／無糖綠<br>・加愛玉／仙草（無糖）</td>
+            <td class="y-td">・無糖鮮奶茶／微糖茶<br>・無加糖豆漿紅茶<br>・加椰果／蘆薈微調</td>
+            <td class="r-td">・全糖奶精珍珠奶茶<br>・起司奶蓋＋高糖基底<br>・含糖手搖飲／果汁</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+
+    <section class="card-panel footer-panel">
+      <div class="mantra">
+        點餐口訣：「蒸滷烤替煎炸，醬汁另放先減半，湯喝料不喝完」
+      </div>
+      <div class="art-slot">
+        <!-- 替換為你的赤柴犬比讚插畫路徑，例如 ../assets/01_shiba_chef_pointing.svg -->
+        <img src="../assets/01_shiba_chef_pointing.svg" alt="赤柴犬小幫手" />
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <span>#POSTER-01 外食營養與熱量計算｜1240×1754 px</span>
+      <span>紅綠燈速查海報</span>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false,
+          strict: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
