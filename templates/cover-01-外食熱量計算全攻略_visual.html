@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COVER-01 外食營養與熱量計算全攻略 — 視覺封面圖卡</title>
+
+  <!-- KaTeX CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <style>
+    :root {
+      --paper-cream: #FAF8F3;
+      --paper-card: #FFFFFF;
+      --coffee-dark: #3B312B;
+      --coffee-mid: #6B584E;
+      --coffee-line: #5C4B43;
+      --shadow-warm: #E4DAC8;
+
+      --matcha: #6B9E78;
+      --matcha-bg: #EEF6F0;
+      --matcha-deep: #3D6B49;
+
+      --tamago: #F2B84B;
+      --tamago-bg: #FEF6E2;
+      --tamago-deep: #96680B;
+
+      --tomato: #D95D4E;
+      --tomato-bg: #FDF0EE;
+      --tomato-deep: #A6372A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: 1240px 1754px;
+      margin: 0;
+    }
+
+    body {
+      background-color: #EAE2D3;
+      color: var(--coffee-dark);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.preview-mode {
+      padding: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* A4 直式螢幕高畫質畫布：精準 1240 x 1754 px */
+    .card-canvas {
+      width: 1240px;
+      height: 1754px;
+      background-color: var(--paper-cream);
+      background-image: radial-gradient(#DFD5C5 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      padding: 40px 52px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      border: 4px solid var(--coffee-line);
+    }
+
+    body.export-mode {
+      padding: 0;
+      background-color: var(--paper-cream);
+    }
+
+    body.export-mode .card-canvas {
+      border: none;
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ================= 封面頂部標題＋主視覺插畫 ================= */
+    .cover-hero-card {
+      background-color: var(--paper-card);
+      border: 3.5px solid var(--coffee-line);
+      border-radius: 26px;
+      padding: 28px 34px 24px;
+      box-shadow: 7px 7px 0 var(--shadow-warm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--matcha);
+      color: #FFFFFF;
+      border: 2.5px solid var(--coffee-line);
+      border-radius: 999px;
+      padding: 5px 20px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--tamago-bg);
+      color: var(--coffee-dark);
+      border: 2.5px solid var(--coffee-line);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .cover-title {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--coffee-dark);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    .thesis-strip {
+      background-color: var(--tamago-bg);
+      border: 2.5px solid var(--coffee-line);
+      border-left: 8px solid var(--tamago);
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-size: 20px;
+      color: var(--coffee-dark);
+      text-align: center;
+    }
+
+    .thesis-strip strong {
+      color: var(--tomato-deep);
+      font-weight: 800;
+    }
+
+    .hero-illustration-wrap {
+      background-color: var(--paper-cream);
+      border: 3px solid var(--coffee-line);
+      border-radius: 20px;
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+    }
+
+    .hero-illustration-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* ================= 共用卡片 ================= */
+    .section-card {
+      background-color: var(--paper-card);
+      border: 3.5px solid var(--coffee-line);
+      border-radius: 22px;
+      padding: 20px 26px;
+      box-shadow: 6px 6px 0 var(--shadow-warm);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-badge-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+    }
+
+    .section-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--coffee-line);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-tamago { background-color: var(--tamago); }
+    .dot-tomato { background-color: var(--tomato); }
+    .dot-matcha { background-color: var(--matcha); }
+
+    .section-note {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--coffee-mid);
+      background-color: var(--paper-cream);
+      border: 2px solid var(--coffee-line);
+      border-radius: 999px;
+      padding: 3px 14px;
+    }
+
+    /* ================= 一、核心萬用公式 ================= */
+    .formula-banner {
+      background-color: var(--tamago-bg);
+      border: 3px solid var(--coffee-line);
+      border-radius: 16px;
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .formula-banner .katex-display {
+      margin: 0.1em 0;
+    }
+
+    .macros-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .macro-card {
+      border: 2.5px solid var(--coffee-line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .macro-p { background-color: var(--matcha-bg); }
+    .macro-c { background-color: var(--tamago-bg); }
+    .macro-f { background-color: var(--tomato-bg); }
+
+    .macro-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .macro-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+    }
+
+    .macro-kcal {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      border: 2px solid var(--coffee-line);
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+
+    .kcal-p { background-color: var(--matcha); }
+    .kcal-c { background-color: var(--tamago); color: var(--coffee-dark); }
+    .kcal-f { background-color: var(--tomato); }
+
+    .macro-desc {
+      font-size: 16.5px;
+      color: var(--coffee-mid);
+      line-height: 1.45;
+    }
+
+    .macro-desc strong {
+      color: var(--tomato-deep);
+    }
+
+    /* ================= 二、本攻略 3 大實戰主軸 ================= */
+    .pillars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background-color: var(--paper-cream);
+      border: 2.5px solid var(--coffee-line);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 18.5px;
+      color: var(--coffee-dark);
+    }
+
+    .pillar-num {
+      width: 42px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2.5px solid var(--coffee-line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .p-num-1 { background-color: var(--tamago); color: var(--coffee-dark); }
+    .p-num-2 { background-color: var(--matcha); color: #FFFFFF; }
+    .p-num-3 { background-color: var(--tomato); color: #FFFFFF; }
+
+    /* ================= 三、系列換算小基準 ================= */
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .ref-card {
+      background-color: var(--paper-cream);
+      border: 2.5px solid var(--coffee-line);
+      border-radius: 14px;
+      padding: 11px 14px;
+      text-align: center;
+    }
+
+    .ref-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      margin-bottom: 4px;
+    }
+
+    .ref-val {
+      font-size: 16.5px;
+      color: var(--coffee-mid);
+      font-weight: 600;
+    }
+
+    /* ================= 頁尾角標 ================= */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 6px 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--coffee-mid);
+    }
+
+    .footer-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid var(--coffee-line);
+    }
+  </style>
+</head>
+<body class="preview-mode">
+  <main class="card-canvas" id="card-canvas">
+    <div class="main-stack">
+      <!-- 頂部封面卡片：標題＋宣言＋小柴犬便當主視覺 -->
+      <header class="cover-hero-card">
+        <div class="hero-top-bar">
+          <span class="series-pill">#COVER-01 外食營養與熱量計算</span>
+          <span class="cover-badge">系列主視覺封面</span>
+        </div>
+
+        <h1 class="cover-title">外食營養與熱量計算全攻略</h1>
+
+        <div class="thesis-strip">
+          <strong>系列宣言：</strong>不用背整本食物熱量表！掌握三大營養素公式與紅綠燈拆解法，便當、手搖飲、超商 30 秒估出熱量。
+        </div>
+
+        <div class="hero-illustration-wrap">
+          <img src="../assets/cover-01-hero.svg" alt="小柴犬廚師與木質便當盒無字主視覺插畫" />
+        </div>
+      </header>
+
+      <!-- 一、全系列核心萬用公式 -->
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-badge-title">
+            <span class="section-dot dot-tamago"></span>
+            一、全系列核心萬用公式
+          </h2>
+          <span class="section-note">三大營養素熱量換算</span>
+        </div>
+
+        <div class="formula-banner">
+          $$E_{\text{meal}} = 4 \times P + 4 \times C + 9 \times F$$
+        </div>
+
+        <div class="macros-grid">
+          <div class="macro-card macro-p">
+            <div class="macro-head">
+              <span class="macro-name">$P$ 蛋白質</span>
+              <span class="macro-kcal kcal-p">$4\text{ kcal/g}$</span>
+            </div>
+            <p class="macro-desc">肉類、雞蛋、豆腐、無糖豆漿</p>
+          </div>
+
+          <div class="macro-card macro-c">
+            <div class="macro-head">
+              <span class="macro-name">$C$ 碳水化合物</span>
+              <span class="macro-kcal kcal-c">$4\text{ kcal/g}$</span>
+            </div>
+            <p class="macro-desc">白飯、麵食、根莖類、精緻糖</p>
+          </div>
+
+          <div class="macro-card macro-f">
+            <div class="macro-head">
+              <span class="macro-name">$F$ 脂肪</span>
+              <span class="macro-kcal kcal-f">$9\text{ kcal/g}$</span>
+            </div>
+            <p class="macro-desc">用油、炸衣吸油、奶精（密度 <strong>$2.25$ 倍</strong>）</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、本攻略 3 大實戰主軸 -->
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-badge-title">
+            <span class="section-dot dot-matcha"></span>
+            二、本攻略 3 大實戰主軸
+          </h2>
+        </div>
+
+        <div class="pillars-stack">
+          <div class="pillar-row">
+            <span class="pillar-num p-num-1">01</span>
+            <span><strong>看懂「隱形熱量」算式：</strong>從基底、烹調吸油率與含糖配料下手，抓出讓熱量翻倍的關鍵。</span>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num p-num-2">02</span>
+            <span><strong>建立「紅綠燈」選食直覺：</strong>用「綠燈優先、黃燈控量、紅燈減半」快速決策，不需死背數字。</span>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num p-num-3">03</span>
+            <span><strong>學會「一鍵替換」微調術：</strong>不挨餓也能一餐現省 $300 \sim 500\text{ kcal}$（約 $1 \sim 1.8$ 碗白飯）。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、系列換算小基準 -->
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-badge-title">
+            <span class="section-dot dot-tomato"></span>
+            三、系列換算小基準
+          </h2>
+          <span class="section-note">快速體感尺</span>
+        </div>
+
+        <div class="refs-grid">
+          <div class="ref-card">
+            <div class="ref-title">標準白飯一碗</div>
+            <div class="ref-val">約 $200\text{ g}$ 熟飯 $\approx 280\text{ kcal}$</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-title">食用油一茶匙</div>
+            <div class="ref-val">約 $5\text{ g}$ 油脂 $\approx 45\text{ kcal}$</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-title">每日飲品糖警戒線</div>
+            <div class="ref-val">WHO $5\%$ $\approx 25\text{ g}$（$100\text{ kcal}$）</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="card-footer">
+      <span>#COVER-01 外食營養與熱量計算｜系列主視覺封面</span>
+      <div class="footer-dots">
+        <span class="mini-dot" style="background-color: var(--matcha);"></span>
+        <span class="mini-dot" style="background-color: var(--tamago);"></span>
+        <span class="mini-dot" style="background-color: var(--tomato);"></span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("export") === "1") {
+        document.body.classList.remove("preview-mode");
+        document.body.classList.add("export-mode");
+      }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false,
+          strict: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>#01 手搖飲的「甜度 × 配料」熱量拆解公式</title>
+
+  <!-- KaTeX CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <style>
+    :root {
+      --bg-viewport: #f1f5f9;
+      --bg-page: #ffffff;
+      --bg-formula: #f8fafc;
+      --bg-callout: #f9fafb;
+      --text-main: #1f2937;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border-light: #e5e7eb;
+      --border-medium: #d1d5db;
+      --accent-dark: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    body {
+      background-color: var(--bg-viewport);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      padding: 28px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* A4 直式單頁容器 (210mm x 297mm) */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      padding: 16mm 18mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 頁首系列標籤與標題 */
+    .doc-header {
+      border-bottom: 2px solid var(--text-main);
+      padding-bottom: 12px;
+    }
+
+    .series-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-medium);
+      background-color: var(--bg-formula);
+      padding: 2px 10px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+
+    .doc-title {
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .core-thesis {
+      border-left: 3px solid var(--accent-dark);
+      background-color: var(--bg-callout);
+      padding: 9px 14px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .core-thesis strong {
+      color: var(--text-main);
+    }
+
+    /* 章節標題 */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 5px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .section-subtitle {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* 獨立公式區塊 */
+    .formula-box {
+      background-color: var(--bg-formula);
+      border: 1px solid var(--border-medium);
+      border-left: 4px solid var(--accent-dark);
+      border-radius: 4px;
+      padding: 12px 16px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .formula-box .katex-display {
+      margin: 0.2em 0;
+    }
+
+    /* 變數定義條列 */
+    .var-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-left: 2px;
+    }
+
+    .var-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+
+    .var-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      background-color: var(--accent-dark);
+      border-radius: 50%;
+    }
+
+    .var-list strong {
+      color: var(--text-main);
+    }
+
+    /* 輔助換算列 */
+    .aux-note {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      background-color: var(--bg-callout);
+      border: 1px dashed var(--border-medium);
+      border-radius: 4px;
+      padding: 7px 12px;
+    }
+
+    /* 實戰對比清單 */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .compare-item {
+      border: 1px solid var(--border-medium);
+      border-radius: 4px;
+      padding: 10px 14px;
+      background-color: var(--bg-page);
+    }
+
+    .compare-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .compare-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-medium);
+      background-color: var(--bg-formula);
+      padding: 1px 8px;
+      border-radius: 3px;
+    }
+
+    .compare-formula {
+      background-color: var(--bg-formula);
+      border-radius: 3px;
+      padding: 6px 10px;
+      overflow-x: auto;
+    }
+
+    .compare-formula .katex-display {
+      margin: 0.15em 0;
+    }
+
+    .diff-summary {
+      border-left: 3px solid var(--accent-dark);
+      background-color: var(--bg-formula);
+      padding: 8px 14px;
+      font-size: 13.8px;
+      color: var(--text-main);
+    }
+
+    /* 三步驟口訣 */
+    .steps-list {
+      list-style: none;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .steps-list li {
+      counter-increment: step-counter;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      padding: 7px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      background-color: var(--bg-callout);
+    }
+
+    .steps-list li::before {
+      content: counter(step-counter) ".";
+      font-weight: 700;
+      color: var(--text-main);
+      min-width: 18px;
+    }
+
+    .steps-list strong {
+      color: var(--text-main);
+    }
+
+    /* 頁尾角標 */
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+
+      .a4-page {
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="a4-page">
+    <div class="page-content">
+      <!-- 頁首 -->
+      <header class="doc-header">
+        <div class="series-tag">#01 外食營養與熱量計算</div>
+        <h1 class="doc-title">手搖飲的「甜度 × 配料」熱量拆解公式</h1>
+        <div class="core-thesis">
+          <strong>一句話核心：</strong>手搖飲熱量不只是看「幾分糖」，真正讓熱量翻倍的是<strong>基底奶精 ＋ 甜度蔗糖 ＋ 蜜漬配料</strong>的三層疊加。
+        </div>
+      </header>
+
+      <!-- 一、核心總熱量公式 -->
+      <section class="section">
+        <h2 class="section-title">
+          <span>一、核心總熱量公式</span>
+          <span class="section-subtitle">以大杯 700 mL 為基準</span>
+        </h2>
+
+        <div class="formula-box">
+          $$E_{\text{total}} = E_{\text{base}} + \left(S_{\text{full}} \times s \times 4\right) + \sum E_{\text{topping}}$$
+        </div>
+
+        <ul class="var-list">
+          <li>
+            <strong>基底 $E_{\text{base}}$：</strong>純茶 $\approx 0\text{ kcal}$（極低、可忽略）／鮮奶 $100\text{–}130\text{ kcal}$／奶精 $250\text{–}320\text{ kcal}$
+          </li>
+          <li>
+            <strong>蔗糖熱量 $S_{\text{full}} \times s \times 4$：</strong>大杯全糖基準 $S_{\text{full}} \approx 50\text{ g}$ 糖（$\approx 200\text{ kcal}$），依甜度乘上係數 $s \in [0, 1]$（全糖 $1.0$、半糖 $0.5$、微糖 $0.3$、無糖 $0$），每克糖 $= 4\text{ kcal}$
+          </li>
+          <li>
+            <strong>配料 $\sum E_{\text{topping}}$：</strong>低卡咀嚼系（寒天／愛玉）$30\text{–}50\text{ kcal}$ vs. 高卡系（珍珠／奶蓋）$150\text{–}250\text{ kcal}$
+          </li>
+        </ul>
+      </section>
+
+      <!-- 二、實戰對比 -->
+      <section class="section">
+        <h2 class="section-title">
+          <span>二、實戰對比：只換 3 個選擇，熱量差 4 倍！</span>
+        </h2>
+
+        <div class="aux-note">
+          輔助換算：以一碗標準白飯 $= 280\text{ kcal}$ 計算，白飯碗數 $N_{\text{rice}} = \dfrac{E_{\text{total}}}{280}$。
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-item">
+            <div class="compare-label">
+              <span>A. 熱量爆表組｜大杯「全糖奶精珍珠奶茶」</span>
+              <span class="compare-badge">高熱量示警</span>
+            </div>
+            <div class="compare-formula">
+              $$E_{\text{total}} = 280 + (50 \times 1.0 \times 4) + 180 = 660\text{ kcal} \quad \left(N_{\text{rice}} = \frac{660}{280} \approx 2.36\text{ 碗白飯}\right)$$
+            </div>
+          </div>
+
+          <div class="compare-item">
+            <div class="compare-label">
+              <span>B. 減脂友善組｜大杯「無糖鮮奶烏龍 ＋ 寒天」</span>
+              <span class="compare-badge">推薦搭配</span>
+            </div>
+            <div class="compare-formula">
+              $$E_{\text{total}} = 120 + (50 \times 0 \times 4) + 40 = 160\text{ kcal} \quad \left(N_{\text{rice}} = \frac{160}{280} \approx 0.57\text{ 碗白飯}\right)$$
+            </div>
+          </div>
+        </div>
+
+        <div class="diff-summary">
+          <strong>差額算式：</strong>$\Delta E = 660 - 160 = 500\text{ kcal}$（直接少喝進將近 <strong>1.8 碗白飯</strong>！）
+        </div>
+      </section>
+
+      <!-- 三、外食點單 3 步驟口訣 -->
+      <section class="section">
+        <h2 class="section-title">
+          <span>三、外食點單 3 步驟口訣</span>
+        </h2>
+
+        <ol class="steps-list">
+          <li>
+            <span><strong>換基底：</strong>奶精改「純茶」或「鮮奶」，立刻省下 $150 \sim 280\text{ kcal}$。</span>
+          </li>
+          <li>
+            <span><strong>降甜度：</strong>有加料就點「無糖」或「一分糖」，配料本身的糖漿就已夠甜。</span>
+          </li>
+          <li>
+            <span><strong>挑配料：</strong>用「寒天／仙草／愛玉」取代「珍珠／奶蓋」，保有咀嚼感又少一半熱量。</span>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="doc-footer">
+      <span>#01 外食營養與熱量計算｜結構校對版（HTML）</span>
+      <span>基準：大杯 700 mL 估算值</span>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false,
+          strict: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
