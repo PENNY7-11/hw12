@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430">
-  <!-- 暖心手帳日系清新扁平插畫：小柴犬廚師＋筷子＋空白計算機＋木質便當盒（嚴格零文字、零數字、零符號） -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 680 446" width="680" height="446">
+  
   <defs>
     <style>
       .ol { stroke: #5C4B43; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -8,157 +8,157 @@
     </style>
   </defs>
 
-  <!-- 純淨暖白背景 -->
-  <rect x="0" y="0" width="680" height="430" fill="#FAF8F3"/>
+  
+  <rect x="0" y="-16" width="680" height="446" fill="#FAF8F3" />
 
-  <!-- 極簡紅綠燈漂浮圓點裝飾（零文字、零符號） -->
-  <circle cx="96" cy="96" r="10" fill="#6B9E78" class="ol-thin"/>
-  <circle cx="130" cy="64" r="6" fill="#F2B84B" class="ol-thin"/>
-  <circle cx="78" cy="148" r="5" fill="#D95D4E" class="ol-thin"/>
-  <circle cx="576" cy="88" r="10" fill="#F2B84B" class="ol-thin"/>
-  <circle cx="604" cy="134" r="6.5" fill="#D95D4E" class="ol-thin"/>
-  <circle cx="552" cy="56" r="5.5" fill="#6B9E78" class="ol-thin"/>
-  <circle cx="102" cy="312" r="7" fill="#F2B84B" class="ol-thin"/>
-  <circle cx="586" cy="306" r="7" fill="#6B9E78" class="ol-thin"/>
-  <circle cx="614" cy="268" r="4.5" fill="#D95D4E" class="ol-thin"/>
+  
+  <circle cx="96" cy="96" r="10" fill="#6B9E78" class="ol-thin" />
+  <circle cx="130" cy="64" r="6" fill="#F2B84B" class="ol-thin" />
+  <circle cx="78" cy="148" r="5" fill="#D95D4E" class="ol-thin" />
+  <circle cx="576" cy="88" r="10" fill="#F2B84B" class="ol-thin" />
+  <circle cx="604" cy="134" r="6.5" fill="#D95D4E" class="ol-thin" />
+  <circle cx="552" cy="56" r="5.5" fill="#6B9E78" class="ol-thin" />
+  <circle cx="102" cy="316" r="7" fill="#F2B84B" class="ol-thin" />
+  <circle cx="586" cy="310" r="7" fill="#6B9E78" class="ol-thin" />
+  <circle cx="614" cy="272" r="4.5" fill="#D95D4E" class="ol-thin" />
 
-  <!-- 桌面與便當盒柔和陰影 -->
-  <ellipse cx="340" cy="390" rx="236" ry="22" fill="#E9DFCE"/>
+  
+  <ellipse cx="340" cy="396" rx="236" ry="22" fill="#E9DFCE" />
 
-  <!-- ==================== 背後的小柴犬廚師 ==================== -->
-  <!-- 柴犬身體（坐於便當盒後方） -->
-  <path d="M256 184 C244 218 244 252 254 270 L426 270 C436 252 436 218 424 184 Z" fill="#E58E49" class="ol"/>
-  <path d="M294 196 C288 224 290 250 296 268 L384 268 C390 250 392 224 386 196 Z" fill="#FFF5E6"/>
+  
+  
+  <path d="M256 186 C244 220 244 254 254 272 L426 272 C436 254 436 220 424 186 Z" fill="#E58E49" class="ol" />
+  <path d="M294 198 C288 226 290 252 296 270 L384 270 C390 252 392 226 386 198 Z" fill="#FFF5E6" />
 
-  <!-- 抹茶綠領巾（#6B9E78） -->
-  <path d="M266 176 C298 198 382 198 414 176 C421 186 412 204 388 210 C358 218 322 218 292 210 C268 204 259 186 266 176 Z" fill="#6B9E78" class="ol"/>
-  <path d="M318 196 L302 228 L328 222 L340 202 Z" fill="#548260" class="ol-mid"/>
-  <path d="M362 196 L378 228 L352 222 L340 202 Z" fill="#6B9E78" class="ol-mid"/>
-  <ellipse cx="340" cy="200" rx="14" ry="10" fill="#82B48E" class="ol-mid"/>
+  
+  <path d="M266 178 C298 200 382 200 414 178 C421 188 412 206 388 212 C358 220 322 220 292 212 C268 206 259 188 266 178 Z" fill="#6B9E78" class="ol" />
+  <path d="M318 198 L302 230 L328 224 L340 204 Z" fill="#548260" class="ol-mid" />
+  <path d="M362 198 L378 230 L352 224 L340 204 Z" fill="#6B9E78" class="ol-mid" />
+  <ellipse cx="340" cy="202" rx="14" ry="10" fill="#82B48E" class="ol-mid" />
 
-  <!-- 柴犬耳朵 -->
-  <path d="M270 100 L250 42 C248 34 257 30 264 36 L304 68 Z" fill="#E58E49" class="ol"/>
-  <path d="M272 88 L260 50 L294 74 Z" fill="#F4B2A6"/>
-  <path d="M410 100 L430 42 C432 34 423 30 416 36 L376 68 Z" fill="#E58E49" class="ol"/>
-  <path d="M408 88 L420 50 L386 74 Z" fill="#F4B2A6"/>
+  
+  <path d="M270 102 L250 44 C248 36 257 32 264 38 L304 70 Z" fill="#E58E49" class="ol" />
+  <path d="M272 90 L260 52 L294 76 Z" fill="#F4B2A6" />
+  <path d="M410 102 L430 44 C432 36 423 32 416 38 L376 70 Z" fill="#E58E49" class="ol" />
+  <path d="M408 90 L420 52 L386 76 Z" fill="#F4B2A6" />
 
-  <!-- 柴犬頭部 -->
-  <path d="M258 126 C258 78 294 58 340 58 C386 58 422 78 422 126 C422 168 386 188 340 188 C294 188 258 168 258 126 Z" fill="#E58E49" class="ol"/>
-  <!-- 奶油白臉頰 -->
-  <path d="M261 132 C267 118 288 116 306 123 C320 129 330 118 340 118 C350 118 360 129 374 123 C392 116 413 118 419 132 C416 166 382 186 340 186 C298 186 264 166 261 132 Z" fill="#FFF5E6"/>
-  <path d="M258 126 C258 78 294 58 340 58 C386 58 422 78 422 126 C422 168 386 188 340 188 C294 188 258 168 258 126 Z" fill="none" class="ol"/>
+  
+  <path d="M258 128 C258 80 294 60 340 60 C386 60 422 80 422 128 C422 170 386 190 340 190 C294 190 258 170 258 128 Z" fill="#E58E49" class="ol" />
+  
+  <path d="M261 134 C267 120 288 118 306 125 C320 131 330 120 340 120 C350 120 360 131 374 125 C392 118 413 120 419 134 C416 168 382 188 340 188 C298 188 264 168 261 134 Z" fill="#FFF5E6" />
+  <path d="M258 128 C258 80 294 60 340 60 C386 60 422 80 422 128 C422 170 386 190 340 190 C294 190 258 170 258 128 Z" fill="none" class="ol" />
 
-  <!-- 豆豆眉、亮晶晶眼睛、腮紅、鼻與微笑 -->
-  <ellipse cx="310" cy="100" rx="9" ry="5.5" transform="rotate(-12 310 100)" fill="#FFF5E6"/>
-  <ellipse cx="370" cy="100" rx="9" ry="5.5" transform="rotate(12 370 100)" fill="#FFF5E6"/>
-  <circle cx="308" cy="119" r="8" fill="#3B312B"/>
-  <circle cx="305.5" cy="116" r="2.8" fill="#FFFFFF"/>
-  <circle cx="372" cy="119" r="8" fill="#3B312B"/>
-  <circle cx="369.5" cy="116" r="2.8" fill="#FFFFFF"/>
-  <ellipse cx="285" cy="136" rx="12" ry="7" fill="#F4A59E" opacity="0.75"/>
-  <ellipse cx="395" cy="136" rx="12" ry="7" fill="#F4A59E" opacity="0.75"/>
-  <ellipse cx="340" cy="131" rx="7" ry="5" fill="#3B312B"/>
-  <path d="M327 143 Q333.5 151 340 141 Q346.5 151 353 143" fill="none" stroke="#3B312B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <ellipse cx="310" cy="102" rx="9" ry="5.5" transform="rotate(-12 310 102)" fill="#FFF5E6" />
+  <ellipse cx="370" cy="102" rx="9" ry="5.5" transform="rotate(12 370 102)" fill="#FFF5E6" />
+  <circle cx="308" cy="121" r="8" fill="#3B312B" />
+  <circle cx="305.5" cy="118" r="2.8" fill="#FFFFFF" />
+  <circle cx="372" cy="121" r="8" fill="#3B312B" />
+  <circle cx="369.5" cy="118" r="2.8" fill="#FFFFFF" />
+  <ellipse cx="285" cy="138" rx="12" ry="7" fill="#F4A59E" opacity="0.75" />
+  <ellipse cx="395" cy="138" rx="12" ry="7" fill="#F4A59E" opacity="0.75" />
+  <ellipse cx="340" cy="133" rx="7" ry="5" fill="#3B312B" />
+  <path d="M327 145 Q333.5 153 340 143 Q346.5 153 353 145" fill="none" stroke="#3B312B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
 
-  <!-- 白色小廚師帽 -->
-  <g transform="rotate(-5 340 52)">
-    <path d="M300 44 C286 34 290 14 307 12 C313 -3 335 -7 350 2 C367 -4 387 8 384 26 C396 33 390 46 376 47 Z" fill="#FFFFFF" class="ol"/>
-    <path d="M322 14 Q324 30 324 41" fill="none" stroke="#D5CEC2" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M352 14 Q350 30 350 41" fill="none" stroke="#D5CEC2" stroke-width="2.6" stroke-linecap="round"/>
-    <rect x="300" y="43" width="80" height="20" rx="5" fill="#FFFFFF" class="ol"/>
-    <line x1="304" y1="56" x2="376" y2="56" stroke="#6B9E78" stroke-width="3.5" stroke-linecap="round"/>
+  
+  <g transform="translate(0, 4) rotate(-5 340 52)">
+    <path d="M300 44 C286 34 290 14 307 12 C313 -3 335 -7 350 2 C367 -4 387 8 384 26 C396 33 390 46 376 47 Z" fill="#FFFFFF" class="ol" />
+    <path d="M322 14 Q324 30 324 41" fill="none" stroke="#D5CEC2" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M352 14 Q350 30 350 41" fill="none" stroke="#D5CEC2" stroke-width="2.6" stroke-linecap="round" />
+    <rect x="300" y="43" width="80" height="20" rx="5" fill="#FFFFFF" class="ol" />
+    <line x1="304" y1="56" x2="376" y2="56" stroke="#6B9E78" stroke-width="3.5" stroke-linecap="round" />
   </g>
 
-  <!-- ==================== 柴犬左右手與道具 ==================== -->
-  <!-- 左側手掌：拿著木質筷子 -->
-  <g>
-    <path d="M258 202 C226 208 206 218 202 228 C198 238 212 246 226 238 C240 230 250 222 264 218" fill="#E58E49" class="ol"/>
-    <!-- 一雙木質筷子 -->
-    <path d="M168 176 L248 258" stroke="#C88E56" stroke-width="9" stroke-linecap="round"/>
-    <path d="M168 176 L248 258" stroke="#5C4B43" stroke-width="3" stroke-linecap="round"/>
-    <path d="M179 162 L248 256" stroke="#D9A36B" stroke-width="8.5" stroke-linecap="round"/>
-    <path d="M179 162 L248 256" stroke="#5C4B43" stroke-width="3" stroke-linecap="round"/>
-    <!-- 小肉球握住筷子 -->
-    <ellipse cx="209" cy="222" rx="15" ry="13" fill="#FFF5E6" class="ol"/>
+  
+  
+  <g transform="translate(0, 2)">
+    <path d="M258 202 C226 208 206 218 202 228 C198 238 212 246 226 238 C240 230 250 222 264 218" fill="#E58E49" class="ol" />
+    
+    <path d="M168 176 L248 258" stroke="#C88E56" stroke-width="9" stroke-linecap="round" />
+    <path d="M168 176 L248 258" stroke="#5C4B43" stroke-width="3" stroke-linecap="round" />
+    <path d="M179 162 L248 256" stroke="#D9A36B" stroke-width="8.5" stroke-linecap="round" />
+    <path d="M179 162 L248 256" stroke="#5C4B43" stroke-width="3" stroke-linecap="round" />
+    
+    <ellipse cx="209" cy="222" rx="15" ry="13" fill="#FFF5E6" class="ol" />
   </g>
 
-  <!-- 右側手掌：拿著極簡口袋計算機（完全零數字、零符號） -->
-  <g>
-    <path d="M422 202 C454 208 474 218 478 228 C482 238 468 246 454 238 C440 230 430 222 416 218" fill="#E58E49" class="ol"/>
-    <!-- 空白小計算機 -->
+  
+  <g transform="translate(0, 2)">
+    <path d="M422 202 C454 208 474 218 478 228 C482 238 468 246 454 238 C440 230 430 222 416 218" fill="#E58E49" class="ol" />
+    
     <g transform="translate(454, 152) rotate(12)">
-      <rect x="0" y="0" width="66" height="86" rx="12" fill="#F2B84B" class="ol"/>
-      <!-- 空白顯示螢幕（完全無數字） -->
-      <rect x="9" y="10" width="48" height="20" rx="5" fill="#E6EFE8" class="ol-mid"/>
-      <!-- 空白純色按鍵（完全無符號） -->
-      <rect x="10" y="38" width="12" height="10" rx="3" fill="#FAF8F3" class="ol-thin"/>
-      <rect x="27" y="38" width="12" height="10" rx="3" fill="#FAF8F3" class="ol-thin"/>
-      <rect x="44" y="38" width="12" height="10" rx="3" fill="#6B9E78" class="ol-thin"/>
-      <rect x="10" y="53" width="12" height="10" rx="3" fill="#FAF8F3" class="ol-thin"/>
-      <rect x="27" y="53" width="12" height="10" rx="3" fill="#FAF8F3" class="ol-thin"/>
-      <rect x="44" y="53" width="12" height="10" rx="3" fill="#D95D4E" class="ol-thin"/>
-      <rect x="10" y="68" width="29" height="10" rx="3" fill="#FAF8F3" class="ol-thin"/>
-      <rect x="44" y="68" width="12" height="10" rx="3" fill="#6B9E78" class="ol-thin"/>
+      <rect x="0" y="0" width="66" height="86" rx="12" fill="#F2B84B" class="ol" />
+      
+      <rect x="9" y="10" width="48" height="20" rx="5" fill="#E6EFE8" class="ol-mid" />
+      
+      <rect x="10" y="38" width="12" height="10" rx="3" fill="#FAF8F3" class="ol-thin" />
+      <rect x="27" y="38" width="12" height="10" rx="3" fill="#FAF8F3" class="ol-thin" />
+      <rect x="44" y="38" width="12" height="10" rx="3" fill="#6B9E78" class="ol-thin" />
+      <rect x="10" y="53" width="12" height="10" rx="3" fill="#FAF8F3" class="ol-thin" />
+      <rect x="27" y="53" width="12" height="10" rx="3" fill="#FAF8F3" class="ol-thin" />
+      <rect x="44" y="53" width="12" height="10" rx="3" fill="#D95D4E" class="ol-thin" />
+      <rect x="10" y="68" width="29" height="10" rx="3" fill="#FAF8F3" class="ol-thin" />
+      <rect x="44" y="68" width="12" height="10" rx="3" fill="#6B9E78" class="ol-thin" />
     </g>
-    <ellipse cx="468" cy="222" rx="15" ry="13" fill="#FFF5E6" class="ol"/>
+    <ellipse cx="468" cy="222" rx="15" ry="13" fill="#FFF5E6" class="ol" />
   </g>
 
-  <!-- ==================== 敞開的日式木質便當盒 ==================== -->
-  <g transform="translate(154, 240)">
-    <!-- 便當盒立體外框（木質咖啡暖色） -->
-    <path d="M18 18 L354 18 C362 18 368 24 368 32 L354 134 C352 142 346 148 338 148 L34 148 C26 148 20 142 18 134 L4 32 C4 24 10 18 18 18 Z" fill="#C48752" class="ol"/>
-    <!-- 便當盒內凹底面 -->
-    <rect x="20" y="26" width="332" height="106" rx="12" fill="#8C5832" class="ol-mid"/>
+  
+  <g transform="translate(154, 245)">
+    
+    <path d="M18 18 L354 18 C362 18 368 24 368 32 L354 134 C352 142 346 148 338 148 L34 148 C26 148 20 142 18 134 L4 32 C4 24 10 18 18 18 Z" fill="#C48752" class="ol" />
+    
+    <rect x="20" y="26" width="332" height="106" rx="12" fill="#8C5832" class="ol-mid" />
 
-    <!-- 四宮格內襯盒 -->
-    <!-- 上左格：烤雞腿 -->
-    <rect x="28" y="32" width="154" height="46" rx="8" fill="#FAF8F3" class="ol-thin"/>
-    <!-- 襯底生菜葉 -->
-    <path d="M40 66 C48 48 84 46 98 62 C82 72 52 72 40 66 Z" fill="#6B9E78" class="ol-thin"/>
-    <!-- 香烤雞腿 -->
+    
+    
+    <rect x="28" y="32" width="154" height="46" rx="8" fill="#FAF8F3" class="ol-thin" />
+    
+    <path d="M40 66 C48 48 84 46 98 62 C82 72 52 72 40 66 Z" fill="#6B9E78" class="ol-thin" />
+    
     <g transform="translate(46, 38)">
-      <path d="M98 14 L120 10 C126 9 130 14 128 20 C126 24 120 25 116 22 L98 22 Z" fill="#FFF5E6" class="ol-mid"/>
-      <path d="M18 20 C16 6 44 2 76 8 C96 12 104 18 100 26 C94 34 62 36 36 32 C22 30 19 25 18 20 Z" fill="#D47D42" class="ol-mid"/>
-      <!-- 烤色高光與網紋 -->
-      <path d="M36 14 Q52 12 66 15" fill="none" stroke="#F4B27A" stroke-width="3" stroke-linecap="round"/>
-      <line x1="56" y1="16" x2="62" y2="27" stroke="#8C4820" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="72" y1="15" x2="78" y2="26" stroke="#8C4820" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M98 14 L120 10 C126 9 130 14 128 20 C126 24 120 25 116 22 L98 22 Z" fill="#FFF5E6" class="ol-mid" />
+      <path d="M18 20 C16 6 44 2 76 8 C96 12 104 18 100 26 C94 34 62 36 36 32 C22 30 19 25 18 20 Z" fill="#D47D42" class="ol-mid" />
+      
+      <path d="M36 14 Q52 12 66 15" fill="none" stroke="#F4B27A" stroke-width="3" stroke-linecap="round" />
+      <line x1="56" y1="16" x2="62" y2="27" stroke="#8C4820" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="72" y1="15" x2="78" y2="26" stroke="#8C4820" stroke-width="2.5" stroke-linecap="round" />
     </g>
 
-    <!-- 下左格：翠綠青菜與花椰菜 -->
-    <rect x="28" y="82" width="154" height="44" rx="8" fill="#FAF8F3" class="ol-thin"/>
+    
+    <rect x="28" y="82" width="154" height="44" rx="8" fill="#FAF8F3" class="ol-thin" />
     <g>
-      <!-- 綠色青菜葉與花椰菜 -->
-      <path d="M44 114 C40 98 58 88 74 96 C88 86 110 92 108 110 C102 120 52 122 44 114 Z" fill="#6B9E78" class="ol-mid"/>
-      <circle cx="122" cy="104" r="13" fill="#7AB187" class="ol-mid"/>
-      <circle cx="140" cy="100" r="12" fill="#6B9E78" class="ol-mid"/>
-      <circle cx="156" cy="108" r="11" fill="#85BC92" class="ol-mid"/>
-      <path d="M64 108 Q78 102 92 108" fill="none" stroke="#4D7858" stroke-width="2.4" stroke-linecap="round"/>
+      
+      <path d="M44 114 C40 98 58 88 74 96 C88 86 110 92 108 110 C102 120 52 122 44 114 Z" fill="#6B9E78" class="ol-mid" />
+      <circle cx="122" cy="104" r="13" fill="#7AB187" class="ol-mid" />
+      <circle cx="140" cy="100" r="12" fill="#6B9E78" class="ol-mid" />
+      <circle cx="156" cy="108" r="11" fill="#85BC92" class="ol-mid" />
+      <path d="M64 108 Q78 102 92 108" fill="none" stroke="#4D7858" stroke-width="2.4" stroke-linecap="round" />
     </g>
 
-    <!-- 上右格：蓬鬆白飯＋小梅子點綴 -->
-    <rect x="190" y="32" width="154" height="46" rx="8" fill="#FAF8F3" class="ol-thin"/>
-    <path d="M202 72 C208 42 326 42 332 72 Z" fill="#FFFFFF" class="ol-mid"/>
-    <path d="M226 58 Q234 54 242 58 M288 57 Q296 53 304 57 M254 66 Q262 62 270 66" fill="none" stroke="#DFD7C8" stroke-width="2.4" stroke-linecap="round"/>
-    <!-- 紅梅點綴（番茄紅） -->
-    <circle cx="267" cy="54" r="7.5" fill="#D95D4E" class="ol-thin"/>
+    
+    <rect x="190" y="32" width="154" height="46" rx="8" fill="#FAF8F3" class="ol-thin" />
+    <path d="M202 72 C208 42 326 42 332 72 Z" fill="#FFFFFF" class="ol-mid" />
+    <path d="M226 58 Q234 54 242 58 M288 57 Q296 53 304 57 M254 66 Q262 62 270 66" fill="none" stroke="#DFD7C8" stroke-width="2.4" stroke-linecap="round" />
+    
+    <circle cx="267" cy="54" r="7.5" fill="#D95D4E" class="ol-thin" />
 
-    <!-- 下右格：半顆水煮蛋（蛋白＋玉子燒黃蛋黃） -->
-    <rect x="190" y="82" width="154" height="44" rx="8" fill="#FAF8F3" class="ol-thin"/>
-    <!-- 綠色配襯小葉 -->
-    <path d="M210 112 C208 98 224 92 238 100 L236 116 Z" fill="#6B9E78" class="ol-thin"/>
-    <!-- 半顆水煮蛋 -->
+    
+    <rect x="190" y="82" width="154" height="44" rx="8" fill="#FAF8F3" class="ol-thin" />
+    
+    <path d="M210 112 C208 98 224 92 238 100 L236 116 Z" fill="#6B9E78" class="ol-thin" />
+    
     <g transform="translate(230, 88)">
-      <ellipse cx="42" cy="18" rx="34" ry="15" fill="#FFFFFF" class="ol-mid"/>
-      <ellipse cx="45" cy="18" rx="16" ry="10.5" fill="#F2B84B" class="ol-mid"/>
-      <ellipse cx="41" cy="15" rx="5" ry="2.5" fill="#FAD98B"/>
+      <ellipse cx="42" cy="18" rx="34" ry="15" fill="#FFFFFF" class="ol-mid" />
+      <ellipse cx="45" cy="18" rx="16" ry="10.5" fill="#F2B84B" class="ol-mid" />
+      <ellipse cx="41" cy="15" rx="5" ry="2.5" fill="#FAD98B" />
     </g>
-    <!-- 另一側小番茄圓點裝飾 -->
-    <circle cx="322" cy="105" r="10.5" fill="#D95D4E" class="ol-mid"/>
-    <circle cx="319" cy="101" r="2.5" fill="#F6ABA1"/>
+    
+    <circle cx="322" cy="105" r="10.5" fill="#D95D4E" class="ol-mid" />
+    <circle cx="319" cy="101" r="2.5" fill="#F6ABA1" />
 
-    <!-- 木質分隔條重繪突顯立體邊 -->
-    <rect x="182" y="28" width="8" height="102" rx="3" fill="#B37642" class="ol-thin"/>
-    <rect x="22" y="76" width="328" height="7" rx="3" fill="#B37642" class="ol-thin"/>
+    
+    <rect x="182" y="28" width="8" height="102" rx="3" fill="#B37642" class="ol-thin" />
+    <rect x="22" y="76" width="328" height="7" rx="3" fill="#B37642" class="ol-thin" />
   </g>
 </svg>
